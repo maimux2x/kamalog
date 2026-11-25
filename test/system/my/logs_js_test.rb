@@ -67,7 +67,7 @@ class My::LogsJsTest < ApplicationSystemTestCase
     end
 
     assert_text        '作業記録を更新しました。'
-    assert_text        '2026-04-05'
+    assert_text        '2026-04-19'
     assert_text        '更新後の作業内容'
     assert_text        '説明を更新'
     assert_selector    'img[src$="/syokki_mug_cup.png"]'
