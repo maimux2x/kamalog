@@ -1,0 +1,96 @@
+<%= form_with(
+  model: @piece,
+  url: studio_my_piece_path(current_studio, @piece),
+  class: 'kml-form kml-form--card',
+  data: {
+    controller: 'reform',
+    reform_visit_options_value: { frame: 'selected_images' }.to_json
+  }
+) do |form| %>
+  <header class="kml-formbar">
+    <%= link_to 'キャンセル', studio_my_piece_path(current_studio, @piece), class: 'kml-formbar__cancel' %>
+    <span class="kml-formbar__title">代表画像を選ぶ</span>
+    <span class="kml-formbar__spacer"></span>
+  </header>
+
+  <%= link_to @piece.title, studio_my_piece_path(current_studio, @piece), class: 'kml-back kml-form__back' %>
+
+  <div class="kml-form__card">
+    <div class="kml-form__head">
+      <h1 class="kml-form__title">代表画像を選ぶ</h1>
+    </div>
+
+    <div class="kml-form__body">
+      <div class="kml-target">
+        <% if @piece.photos.empty? %>
+          <span class="kml-piece-row__thumb kml-photo-empty"></span>
+        <% else %>
+          <%= image_tag latest_photo(@piece).file, alt: '', class: 'kml-piece-row__thumb' %>
+        <% end %>
+
+        <span class="kml-target__body">
+          <span class="kml-target__label">完成にする作品</span>
+          <span class="kml-target__name"><%= @piece.title %></span>
+        </span>
+      </div>
+
+      <fieldset>
+        <div class="kml-page__head">
+          <legend class="form-label mb-0">作業記録の画像</legend>
+          <span class="kml-count"><%= @piece.logs.map { it.photos.size }.inject {|r, i| r + i} %>枚</span>
+        </div>
+
+        <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
+          <% @piece.logs.each do |log| %>
+            <% log.photos.each.with_index 1 do |photo, i| %>
+
+              <li>
+                <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: { action: 'reform#visit' }, multiple: true, id: photo.id} %>
+                <%= label_tag photo.id, class: 'kml-pick' do %>
+                  <span class="visually-hidden">画像<%= i %>を選ぶ</span>
+                  <%= image_tag photo.file, alt: '' %>
+                <% end %>
+              </li>
+            <% end %>
+          <% end %>
+        </ul>
+      </fieldset>
+
+      <fieldset>
+        <%= turbo_frame_tag 'selected_images' do %>
+          <legend class="form-label">選択中 <%= @photos.length %>枚</legend>
+          <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
+
+          <% if @photos.present? %>
+            <div class="kml-sortable" data-controller="sortable-positioning">
+              <%= form.fields_for :cover_photos do |cover| %>
+                <div class="kml-sortable__row">
+                  <span class="kml-sortable__handle" aria-hidden="true">⣿</span>
+                  <span class="kml-sortable__thumb"><%= image_tag cover.object.photo.file %></span>
+                  <span class="kml-sortable__body">
+                    <%= cover.object.photo.caption %>
+                  </span>
+                  <%= cover.hidden_field :photo_id, value: cover.object.photo.id %>
+                  <%= cover.hidden_field :position, data: {sortable_positioning_target: 'position'} %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </fieldset>
+
+      <div>
+        <%= form.label :description, class: 'form-label' %>
+        <%= form.text_area :description, class: 'form-control' %>
+      </div>
+    </div>
+
+    <%= form.hidden_field :complete, value: 'complete' %>
+
+    <!-- スマホ：完成品に更新する（幅いっぱい）の下に「画像を選ばずに完成にする」。-->
+    <footer class="kml-form__foot kml-form__foot--split">
+      <%= link_to 'キャンセル', studio_my_piece_path(current_studio, @piece), class: 'btn btn-outline-secondary kml-form__foot-cancel' %>
+      <%= form.submit '完成品に更新する', class: 'btn btn-primary' %>
+    </footer>
+  </div>
+<% end %>
