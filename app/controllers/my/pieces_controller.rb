@@ -13,6 +13,25 @@ class My::PiecesController < ApplicationController
     @piece.clay_usages.build
   end
 
+  def complete
+    @piece  = current_membership.pieces.find(params[:id])
+    @photos = @piece.photos.where(id: params[:photo_ids])
+
+    photo_id_to_position = if params[:piece] && params[:piece][:cover_photos_attributes]
+      params[:piece][:cover_photos_attributes].values.each_with_object({}) {|v, h|
+        h[v[:photo_id].to_i] = v[:position].to_i
+      }
+    end
+
+    if photo_id_to_position
+      @photos = @photos.sort_by { photo_id_to_position[it.id] || @photos.length + 1 }
+    end
+
+    @photos.each.with_index 1 do |photo, i|
+      @piece.cover_photos.new(photo:, position: i)
+    end
+  end
+
   def create
     @piece = current_membership.pieces.new(piece_params)
 
@@ -33,7 +52,11 @@ class My::PiecesController < ApplicationController
     @piece = current_membership.pieces.find(params[:id])
 
     if @piece.update(piece_params)
-      redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '製作中の作品を更新しました。'
+      if @piece.complete?
+        redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '作品を完成品に更新しました。'
+      else
+        redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '製作中の作品を更新しました。'
+      end
     else
       @clay_usages  = @piece.clay_usages
       @glaze_usages = @piece.glaze_usages
@@ -71,9 +94,9 @@ class My::PiecesController < ApplicationController
         :_destroy
       ]],
 
-      photos_attributes: [[
+      cover_photos_attributes: [[
         :id,
-        :file,
+        :photo_id,
         :caption,
         :position,
         :_destroy
