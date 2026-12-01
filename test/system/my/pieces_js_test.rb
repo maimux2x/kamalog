@@ -1,7 +1,7 @@
 require 'application_system_test_case'
 
 class My::PiecesJsTest < ApplicationSystemTestCase
-  driven_by :selenium, using: :headless_chrome
+  driven_by_simulated
 
   setup do
     @studio = studios(:wonderland)
