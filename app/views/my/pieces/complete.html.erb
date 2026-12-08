@@ -4,7 +4,7 @@
   class: 'kml-form kml-form--card',
   data: {
     controller: 'reform',
-    reform_visit_options_value: { frame: 'selected_images' }.to_json
+    reform_visit_options_value: {frame: 'selected_images'}.to_json
   }
 ) do |form| %>
   <header class="kml-formbar">
@@ -37,7 +37,7 @@
       <fieldset>
         <div class="kml-page__head">
           <legend class="form-label mb-0">作業記録の画像</legend>
-          <span class="kml-count"><%= @piece.logs.map { it.photos.size }.inject {|r, i| r + i} %>枚</span>
+          <span class="kml-count"><%= @piece.logs.map { it.photos.size }.inject {|r, i| r + i } %>枚</span>
         </div>
 
         <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
@@ -46,7 +46,7 @@
             <% log.photos.each do |photo| %>
 
               <li>
-                <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: { action: 'reform#visit' }, multiple: true, id: photo.id} %>
+                <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: {action: 'reform#visit'}, multiple: true, id: photo.id} %>
                 <%= label_tag photo.id, class: 'kml-pick' do %>
                   <span class="visually-hidden">画像<%= i+= 1 %>を選ぶ</span>
                   <%= image_tag photo.file, alt: '' %>
