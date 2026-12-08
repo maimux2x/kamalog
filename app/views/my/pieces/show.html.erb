@@ -125,6 +125,7 @@
                   data-bs-target="#log-<%= log.id %>"
                 >
                   <span class="kml-log__date"><%= log.date %></span>
+
                   <% if step = log.steps.last %>
                     <span class="kml-badge kml-badge--clay"><%= step.kind.name %></span>
                   <% end %>
