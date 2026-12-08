@@ -21,10 +21,10 @@ class My::LogsJsTest < ApplicationSystemTestCase
 
     click_on '＋ 作業記録を追加'
 
-    fill_in '作業日',   with: Date.new(2026, 4, 23)
-    check '釉掛け', allow_label_click: true
-    select '白マット', from: '釉薬'
-    fill_in '作業内容', with: '素焼きが終わったマグカップをやすりで削って、白マットの釉薬をかけた。'
+    fill_in '作業日',         with: Date.new(2026, 4, 23)
+    check '釉掛け',           allow_label_click: true
+    select '白マット',        from: '釉薬'
+    fill_in '作業内容',       with: '素焼きが終わったマグカップをやすりで削って、白マットの釉薬をかけた。'
     attach_file '画像を追加', [file_fixture('dish_cup.png'), file_fixture('syokki_mug_cup.png')], make_visible: true
 
     within '[data-attach-images-target="item"]:first-child' do

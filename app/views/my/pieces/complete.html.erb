@@ -41,13 +41,14 @@
         </div>
 
         <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
-          <% @piece.logs.each do |log| %>
-            <% log.photos.each.with_index 1 do |photo, i| %>
+          <% i = 0 %>
+          <% @piece.logs.order(:date).each do |log| %>
+            <% log.photos.each do |photo| %>
 
               <li>
                 <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: { action: 'reform#visit' }, multiple: true, id: photo.id} %>
                 <%= label_tag photo.id, class: 'kml-pick' do %>
-                  <span class="visually-hidden">画像<%= i %>を選ぶ</span>
+                  <span class="visually-hidden">画像<%= i+= 1 %>を選ぶ</span>
                   <%= image_tag photo.file, alt: '' %>
                 <% end %>
               </li>

@@ -121,12 +121,10 @@
           <span class="kml-switch-row__note">次の画面で代表画像を選びます</span>
         </div>
 
-        <%= form.fields_for :piece, log.piece do |piece| %>
-          <div class="form-check form-switch m-0">
-            <%= checkbox_tag :complete, class: 'form-check-input', role: 'switch' %>
-            <%= label_tag :complete, '完成品にする', class: 'visually-hidden' %>
-          </div>
-        <% end %>
+        <div class="form-check form-switch m-0">
+          <%= checkbox_tag :complete, class: 'form-check-input', role: 'switch' %>
+          <%= label_tag :complete, '完成品にする', class: 'visually-hidden' %>
+        </div>
       </div>
     </div>
 
