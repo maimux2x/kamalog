@@ -8,6 +8,11 @@ dish_photo_file:
   record: dish_photo (Photo)
   blob: dish_photo_blob
 
+small_dish_photo_file:
+  name: file
+  record: small_dish_photo (Photo)
+  blob: small_dish_photo_blob
+
 teacup_photo_file:
   name: file
   record: teacup_photo (Photo)

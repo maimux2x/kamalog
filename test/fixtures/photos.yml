@@ -8,6 +8,11 @@ dish_photo:
   caption: 皿の説明
   position: 2
 
+small_dish_photo:
+  log: cup_log_day2
+  caption: 小さなプレートの説明
+  position: 1
+
 teacup_photo:
   log: teacup_log_day1
   caption: ティーカップの説明
