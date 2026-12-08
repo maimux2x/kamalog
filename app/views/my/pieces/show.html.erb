@@ -72,7 +72,9 @@
           <span class="kml-badge kml-badge--clay"><%= @piece.status_i18n %></span>
 
           <% if log = @piece.logs.last %>
-            <span class="kml-meta">前回 <%= log.steps.last.kind.name %> ・ <%= log.date %></span>
+            <% if step = log.steps.last %>
+              <span class="kml-meta">前回 <%= step.kind.name %> ・ <%= log.date %></span>
+            <% end %>
           <% end %>
         </div>
       </div>
@@ -123,7 +125,9 @@
                   data-bs-target="#log-<%= log.id %>"
                 >
                   <span class="kml-log__date"><%= log.date %></span>
-                  <span class="kml-badge kml-badge--clay"><%= log.steps.last.kind.name %></span>
+                  <% if step = log.steps.last %>
+                    <span class="kml-badge kml-badge--clay"><%= step.kind.name %></span>
+                  <% end %>
                 </button>
 
                 <span class="kml-log__actions">
