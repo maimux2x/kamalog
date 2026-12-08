@@ -42,11 +42,12 @@
 
         <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
           <% i = 0 %>
+
           <% @piece.logs.order(:date).each do |log| %>
             <% log.photos.each do |photo| %>
-
               <li>
                 <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: {action: 'reform#visit'}, multiple: true, id: photo.id} %>
+
                 <%= label_tag photo.id, class: 'kml-pick' do %>
                   <span class="visually-hidden">画像<%= i+= 1 %>を選ぶ</span>
                   <%= image_tag photo.file, alt: '' %>
@@ -60,6 +61,7 @@
       <fieldset>
         <%= turbo_frame_tag 'selected_images' do %>
           <legend class="form-label">選択中 <%= @photos.length %>枚</legend>
+
           <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
 
           <% if @photos.present? %>
@@ -68,9 +70,11 @@
                 <div class="kml-sortable__row">
                   <span class="kml-sortable__handle" aria-hidden="true">⣿</span>
                   <span class="kml-sortable__thumb"><%= image_tag cover.object.photo.file %></span>
+
                   <span class="kml-sortable__body">
                     <%= cover.object.photo.caption %>
                   </span>
+
                   <%= cover.hidden_field :photo_id, value: cover.object.photo.id %>
                   <%= cover.hidden_field :position, data: {sortable_positioning_target: 'position'} %>
                 </div>
@@ -88,7 +92,7 @@
 
     <%= form.hidden_field :complete, value: 'complete' %>
 
-    <!-- スマホ：完成品に更新する（幅いっぱい）の下に「画像を選ばずに完成にする」。-->
+    <!-- スマホ：完成品に更新する（幅いっぱい）の下に「画像を選ばずに完成にする」。 -->
     <footer class="kml-form__foot kml-form__foot--split">
       <%= link_to 'キャンセル', studio_my_piece_path(current_studio, @piece), class: 'btn btn-outline-secondary kml-form__foot-cancel' %>
       <%= form.submit '完成品に更新する', class: 'btn btn-primary' %>
