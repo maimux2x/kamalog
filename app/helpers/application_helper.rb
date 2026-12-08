@@ -24,4 +24,8 @@ module ApplicationHelper
   def latest_photo(piece)
     piece.photos.order('logs.date': :desc, position: :asc).first
   end
+
+  def first_position_photo(piece)
+    Photo.find_by(id: piece.cover_photos.order(:position).first.id)
+  end
 end
