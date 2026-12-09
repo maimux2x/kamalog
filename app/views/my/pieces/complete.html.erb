@@ -22,10 +22,10 @@
 
     <div class="kml-form__body">
       <div class="kml-target">
-        <% if @piece.photos.empty? %>
-          <span class="kml-piece-row__thumb kml-photo-empty"></span>
+        <% if photo = @piece.latest_log_photo %>
+          <%= image_tag photo.file, alt: '', class: 'kml-piece-row__thumb' %>
         <% else %>
-          <%= image_tag latest_photo(@piece).file, alt: '', class: 'kml-piece-row__thumb' %>
+          <span class="kml-piece-row__thumb kml-photo-empty"></span>
         <% end %>
 
         <span class="kml-target__body">
@@ -41,15 +41,13 @@
         </div>
 
         <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
-          <% i = 0 %>
-
           <% @piece.logs.order(:date).each do |log| %>
             <% log.photos.each do |photo| %>
               <li>
                 <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: {action: 'reform#visit'}, multiple: true, id: photo.id} %>
 
                 <%= label_tag photo.id, class: 'kml-pick' do %>
-                  <span class="visually-hidden">画像<%= i+= 1 %>を選ぶ</span>
+                  <span class="visually-hidden"><%= photo.file.filename %> を選ぶ</span>
                   <%= image_tag photo.file, alt: '' %>
                 <% end %>
               </li>
@@ -60,11 +58,11 @@
 
       <fieldset>
         <%= turbo_frame_tag 'selected_images' do %>
-          <legend class="form-label">選択中 <%= @photos.length %>枚</legend>
-
-          <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
-
           <% if @photos.present? %>
+            <legend class="form-label">選択中 <%= @photos.length %>枚</legend>
+
+            <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
+
             <div class="kml-sortable" data-controller="sortable-positioning">
               <%= form.fields_for :cover_photos do |cover| %>
                 <div class="kml-sortable__row">

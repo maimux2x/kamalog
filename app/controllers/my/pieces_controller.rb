@@ -17,14 +17,10 @@ class My::PiecesController < ApplicationController
     @piece  = current_membership.pieces.find(params[:id])
     @photos = @piece.photos.where(id: params[:photo_ids])
 
-    photo_id_to_position = if params[:piece] && params[:piece][:cover_photos_attributes]
-      params[:piece][:cover_photos_attributes].values.each_with_object({}) {|v, h|
-        h[v[:photo_id].to_i] = v[:position].to_i
-      }
-    end
+    if cover_photos = piece_params[:cover_photos_attributes]&.values
+      photo_id_to_position = cover_photos.map { it.values_at(:photo_id, :position).map(&:to_i) }.to_h
 
-    if photo_id_to_position
-      @photos = @photos.sort_by { photo_id_to_position[it.id] || @photos.length + 1 }
+      @photos = @photos.sort_by { photo_id_to_position[it.id] || @photos.map(&:position).max + 1 }
     end
 
     @photos.each.with_index 1 do |photo, i|
@@ -74,7 +70,7 @@ class My::PiecesController < ApplicationController
   private
 
   def piece_params
-    params.expect(piece: [
+    params.fetch(:piece, {}).permit(
       :title,
       :form_method,
       :description,
@@ -101,6 +97,6 @@ class My::PiecesController < ApplicationController
         :position,
         :_destroy
       ]]
-    ])
+    )
   end
 end
