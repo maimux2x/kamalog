@@ -13,10 +13,10 @@
       <% @pieces.in_progress.order(:created_at).each do |piece| %>
         <li>
           <%= link_to studio_my_piece_path(current_studio, piece), class: 'kml-piece-row' do %>
-            <% if piece.photos.empty? %>
-              <span class="kml-piece-row__thumb kml-photo-empty"></span>
+            <% if photo = piece.latest_log_photo %>
+              <%= image_tag photo.file, alt: '', class: 'kml-piece-row__thumb' %>
             <% else %>
-              <%= image_tag latest_photo(piece).file, alt: '', class: 'kml-piece-row__thumb' %>
+              <span class="kml-piece-row__thumb kml-photo-empty"></span>
             <% end %>
 
             <span class="kml-piece-row__body">
@@ -45,7 +45,14 @@
     <ul class="kml-grid kml-grid--3 list-unstyled mb-5">
       <% @pieces.complete.order(completed_at: :desc).each do |piece| %>
         <%= link_to studio_my_piece_path(current_studio, piece), class: 'kml-title' do %>
-          <span class="kml-tile__photo kml-photo-empty"></span>
+          <% if cover_photo = piece.first_cover_photo %>
+            <span class="kml-tile__photo">
+              <%= image_tag cover_photo.photo.file, alt: '' %>
+            </span>
+          <% else %>
+            <span class="kml-tile__photo kml-photo-empty"></span>
+          <% end %>
+
           <span class="kml-tile__title"><%= piece.title %></span>
         <% end %>
       <% end %>

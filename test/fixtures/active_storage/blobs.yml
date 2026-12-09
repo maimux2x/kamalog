@@ -1,3 +1,4 @@
 cup_photo_blob: <%= ActiveStorage::FixtureSet.blob filename: "dish_cup.png", service_name: "test_fixtures" %>
 dish_photo_blob: <%= ActiveStorage::FixtureSet.blob filename: "dish.png", service_name: "test_fixtures" %>
+small_dish_photo_blob: <%= ActiveStorage::FixtureSet.blob filename: "imariyaki.png", service_name: "test_fixtures" %>
 teacup_photo_blob: <%= ActiveStorage::FixtureSet.blob filename: "dish_cup.png", service_name: "test_fixtures" %>

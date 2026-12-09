@@ -7,6 +7,7 @@ class Piece < ApplicationRecord
   has_many :clay_usages,  dependent: :destroy
   has_many :glaze_usages, dependent: :destroy
   has_many :logs,         dependent: :destroy
+  has_many :cover_photos, dependent: :destroy
 
   has_many :clays,  through: :clay_usages
   has_many :glazes, through: :glaze_usages
@@ -32,6 +33,7 @@ class Piece < ApplicationRecord
   accepts_nested_attributes_for :clay_usages,  allow_destroy: true
   accepts_nested_attributes_for :glaze_usages, allow_destroy: true, reject_if: :glaze_usage_already_exist?
   accepts_nested_attributes_for :photos,       allow_destroy: true
+  accepts_nested_attributes_for :cover_photos, allow_destroy: true
 
   def glaze_usage_already_exist?(attr)
     glaze_usages.any? { it.glaze_id.to_s == attr[:glaze_id] }
@@ -47,5 +49,13 @@ class Piece < ApplicationRecord
       self.status       = :in_progress
       self.completed_at = nil
     end
+  end
+
+  def latest_log_photo
+    photos.order('logs.date': :desc, position: :asc).first
+  end
+
+  def first_cover_photo
+    cover_photos.order(:position).first
   end
 end
