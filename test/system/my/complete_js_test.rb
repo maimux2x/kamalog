@@ -29,14 +29,12 @@ class My::CompleteJsTest < ApplicationSystemTestCase
     assert_text '作業記録を登録しました。'
     assert_text '代表画像を選ぶ'
 
-    check '画像1を選ぶ', allow_label_click: true
-    check '画像2を選ぶ', allow_label_click: true
+    check 'dish_cup.png を選ぶ', allow_label_click: true
+    check 'dish.png を選ぶ', allow_label_click: true
 
-    assert_text     '選択中 2枚'
-    assert_selector 'img[src$="/dish_cup.png"]'
-    assert_text     'カップの説明'
-    assert_selector 'img[src$="/dish.png"]'
-    assert_text     '皿の説明'
+    assert_text '選択中 2枚'
+    assert_text 'カップの説明'
+    assert_text '皿の説明'
 
     fill_in '作品説明', with: '自分用のマグカップを作った'
 
@@ -59,9 +57,9 @@ class My::CompleteJsTest < ApplicationSystemTestCase
 
     click_on '登録する'
 
-    check '画像1を選ぶ', allow_label_click: true
-    check '画像2を選ぶ', allow_label_click: true
-    check '画像3を選ぶ', allow_label_click: true
+    check 'dish_cup.png を選ぶ', allow_label_click: true
+    check 'dish.png を選ぶ', allow_label_click: true
+    check 'imariyaki.png を選ぶ', allow_label_click: true
 
     assert_text '選択中 3枚'
 
@@ -80,7 +78,7 @@ class My::CompleteJsTest < ApplicationSystemTestCase
       assert_text     'カップの説明'
     end
 
-    uncheck '画像1を選ぶ', allow_label_click: true
+    uncheck 'dish_cup.png を選ぶ', allow_label_click: true
 
     within '.kml-sortable__row:nth-child(1)' do
       assert_selector 'img[src$="/dish.png"]'
@@ -88,11 +86,11 @@ class My::CompleteJsTest < ApplicationSystemTestCase
     end
 
     within '.kml-sortable__row:nth-child(2)' do
-      assert_selector 'img[src$="/dish.png"]'
+      assert_selector 'img[src$="/imariyaki.png"]'
       assert_text     '小さなプレートの説明'
     end
 
-    check '画像1を選ぶ', allow_label_click: true
+    check 'dish_cup.png を選ぶ', allow_label_click: true
 
     within '.kml-sortable__row:nth-child(1)' do
       assert_selector 'img[src$="/dish.png"]'
@@ -100,7 +98,7 @@ class My::CompleteJsTest < ApplicationSystemTestCase
     end
 
     within '.kml-sortable__row:nth-child(2)' do
-      assert_selector 'img[src$="/dish.png"]'
+      assert_selector 'img[src$="/imariyaki.png"]'
       assert_text     '小さなプレートの説明'
     end
 

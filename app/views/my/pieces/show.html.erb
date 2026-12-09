@@ -10,7 +10,7 @@
   -->
   <div class="kml-detail__layout">
     <div class="kml-detail__media">
-      <% if photo = latest_photo(@piece) %>
+      <% if photo = @piece.latest_log_photo %>
         <div class="kml-hero">
           <%= image_tag photo.file, alt: '' %>
         </div>
