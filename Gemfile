@@ -12,7 +12,7 @@ gem 'enum_help'
 gem 'herb'
 gem 'image_processing', '~> 2.2'
 gem 'importmap-rails'
-gem 'rails-i18n', '~> 8.1.0'
+gem 'rails-i18n', '~> 8.1.2'
 gem 'jbuilder'
 gem 'kamal', require: false
 gem 'litestream'
