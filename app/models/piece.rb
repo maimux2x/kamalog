@@ -50,4 +50,12 @@ class Piece < ApplicationRecord
       self.completed_at = nil
     end
   end
+
+  def latest_log_photo
+    photos.order('logs.date': :desc, position: :asc).first
+  end
+
+  def first_cover_photo
+    cover_photos.order(:position).first
+  end
 end
