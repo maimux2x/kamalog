@@ -1,9 +1,10 @@
 <%= form_with(
   model: @piece,
-  url: studio_my_piece_path(current_studio, @piece),
+  url:   studio_my_piece_path(current_studio, @piece),
   class: 'kml-form kml-form--card',
+
   data: {
-    controller: 'reform',
+    controller:                 'reform',
     reform_visit_options_value: {frame: 'selected_images'}.to_json
   }
 ) do |form| %>
@@ -35,32 +36,29 @@
       </div>
 
       <fieldset>
-        <% logs = @piece.logs.includes(:photos).order(:date) %>
         <div class="kml-page__head">
           <legend class="form-label mb-0">作業記録の画像</legend>
-          <span class="kml-count"><%= logs.map { it.photos.size }.inject {|r, i| r + i } %>枚</span>
+          <span class="kml-count"><%= @piece.photos.size %>枚</span>
         </div>
 
         <ul class="kml-grid kml-grid--4 kml-pick-grid list-unstyled mt-3 mb-0">
-          <% logs.merge(Photo.with_attached_file).order(:date).each do |log| %>
-            <% log.photos.each do |photo| %>
-              <li>
-                <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: {action: 'reform#visit'}, multiple: true, id: dom_id(photo)} %>
+          <% @piece.photos.with_attached_file.order('logs.date', :position).each do |photo| %>
+            <li>
+              <%= checkbox_tag 'photo_ids[]', photo.id, false, {class: 'kml-pick-input', data: {action: 'reform#visit'}, multiple: true, id: dom_id(photo)} %>
 
-                <%= label_tag dom_id(photo), class: 'kml-pick' do %>
-                  <span class="visually-hidden"><%= photo.file.filename %> を選ぶ</span>
-                  <%= image_tag photo.file, alt: '' %>
-                <% end %>
-              </li>
-            <% end %>
+              <%= label_tag dom_id(photo), class: 'kml-pick' do %>
+                <span class="visually-hidden"><%= photo.file.filename %> を選ぶ</span>
+                <%= image_tag photo.file, alt: '' %>
+              <% end %>
+            </li>
           <% end %>
         </ul>
       </fieldset>
 
       <fieldset>
         <%= turbo_frame_tag 'selected_images' do %>
-          <% if @photos.present? %>
-            <legend class="form-label">選択中 <%= @photos.length %>枚</legend>
+          <% if @piece.cover_photos.present? %>
+            <legend class="form-label">選択中 <%= @piece.cover_photos.size %>枚</legend>
 
             <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
 
