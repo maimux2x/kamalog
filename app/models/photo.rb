@@ -3,7 +3,7 @@ class Photo < ApplicationRecord
 
   has_one_attached :file
 
-  has_many :cover_photos, dependent: :restrict_with_exception
+  has_many :cover_photos, dependent: :destroy
 
   validates :file, attached: true
 
