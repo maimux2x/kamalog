@@ -2,15 +2,15 @@
   <%= link_to '作品を登録', new_studio_my_piece_path(current_studio), class: 'btn btn-primary btn-sm d-none d-lg-inline-flex' %>
 <% end %>
 
-<% if @pieces.present? %>
+<% if @in_progress.present? %>
   <section class="px-6 pt-7">
     <div class="kml-page__head mb-3">
       <h2 class="h4 mb-0">制作中の作品</h2>
-      <span class="kml-count"><%= @pieces.in_progress.size %>点</span>
+      <span class="kml-count"><%= @in_progress.size %>点</span>
     </div>
 
     <ul class="kml-piece-row-list list-unstyled mb-0">
-      <% @pieces.in_progress.order(:created_at).each do |piece| %>
+      <% @in_progress.each do |piece| %>
         <li>
           <%= link_to studio_my_piece_path(current_studio, piece), class: 'kml-piece-row' do %>
             <% if photo = piece.latest_log_photo %>
@@ -35,15 +35,17 @@
       <% end %>
     </ul>
   </section>
+<% end %>
 
+<% if @complete.present? %>
   <section class="px-6 pt-8 pb-8">
     <div class="kml-page__head mb-3">
       <h2 class="h4 mb-0">完成品</h2>
-      <span class="kml-count"><%= @pieces.complete.size %>点</span>
+      <span class="kml-count"><%= @complete.size %>点</span>
     </div>
 
     <ul class="kml-grid kml-grid--3 list-unstyled mb-5">
-      <% @pieces.complete.order(completed_at: :desc).each do |piece| %>
+      <% @complete.each do |piece| %>
         <%= link_to studio_my_piece_path(current_studio, piece), class: 'kml-title' do %>
           <% if cover_photo = piece.first_cover_photo %>
             <span class="kml-tile__photo">
@@ -60,7 +62,9 @@
 
     <%= link_to 'すべて表示する', studio_my_pieces_path(current_studio), class: 'btn btn-light w-100 border' %>
   </section>
-<% else %>
+<% end %>
+
+<% if @in_progress.empty? && @complete.empty? %>
   <section class="kml-empty px-8 pt-9 pb-9">
     <span class="kml-empty__icon">土</span>
 

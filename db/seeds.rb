@@ -49,9 +49,7 @@ log.steps.find_or_create_by! kind: shaving
 
 4.times do |i|
   photo = log.photos.find_or_initialize_by(caption: "#{i}テストテストテストテストテストテストテストテスト")
-  photo.file.attach io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"
-
-  photo.save!
+  photo.update! file: {io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"}
 end
 
 cup = membership.pieces.find_or_initialize_by(title: 'マグカップ')
@@ -72,9 +70,7 @@ log.steps.find_or_create_by! kind: bisque_firing
 
 4.times do |i|
   photo = log.photos.find_or_initialize_by(caption: "#{i}テストテストテストテストテストテストテストテスト")
-  photo.file.attach io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"
-
-  photo.save!
+  photo.update! file: {io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"}
 end
 
 base = membership.pieces.find_or_initialize_by(title: '花瓶')
@@ -91,9 +87,7 @@ log.steps.find_or_create_by! kind: glaze_firing
 
 4.times do |i|
   photo = log.photos.find_or_initialize_by(caption: "#{i}テストテストテストテストテストテストテストテスト")
-  photo.file.attach io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"
-
-  photo.save!
+  photo.update! file: {io: File.open("app/assets/images/IMG_077#{i}.jpg"), filename: "IMG_077#{i}.jpg"}
 end
 
 studio2 = Studio.find_or_create_by!(name: 'ミラーランドスタジオ')

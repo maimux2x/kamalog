@@ -1,6 +1,16 @@
 class My::PiecesController < ApplicationController
   def index
-    @pagy, @pieces = pagy(current_membership.pieces.includes(logs: {steps: :kind}).order(:created_at))
+    @in_progress = current_membership.pieces.in_progress.includes(
+      :photos,
+
+      logs: {
+        steps: :kind
+      }
+    ).merge(Photo.with_attached_file).order(:created_at)
+
+    @complete = current_membership.pieces.complete.includes(
+      cover_photos: :photo
+    ).merge(Photo.with_attached_file).order(completed_at: :desc)
   end
 
   def show
