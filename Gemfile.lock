@@ -367,7 +367,7 @@ GEM
       ast (~> 2.4.1)
       racc
     popper_js (2.11.8)
-    positioning (0.5.0)
+    positioning (0.5.1)
       activerecord (>= 7.2)
       activesupport (>= 7.2)
     pp (0.6.4)
@@ -804,7 +804,7 @@ CHECKSUMS
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   popper_js (2.11.8) sha256=f4b0be717fc0d50bdb3dbbc55788525a9e0e8f640b76c9971fc34ee609eadbd2
-  positioning (0.5.0) sha256=5a6310b1fda9e3fe7ededc1fe7694cbb7b659c26d757667a05cdba8a425b8229
+  positioning (0.5.1) sha256=0af478689bde0c014885bc5e3a2bc74625bbdd1c3d9ae730f59a5650ad6bd954
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
