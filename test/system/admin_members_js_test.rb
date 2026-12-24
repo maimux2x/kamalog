@@ -18,7 +18,7 @@ class AdminMembersJsTest < ApplicationSystemTestCase
   test 'メンバーの招待を切り替えできること' do
     visit studio_members_path(@studio)
 
-    check 'メンバーの招待'
+    uncheck 'メンバーの招待'
 
     assert_text 'メンバーの招待を無効にしました。'
     assert_no_field '招待用URL'
