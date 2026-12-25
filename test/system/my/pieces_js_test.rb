@@ -66,7 +66,7 @@ class My::PiecesJsTest < ApplicationSystemTestCase
 
     click_on '更新する'
 
-    assert_text '製作中の作品を更新しました。'
+    assert_text '作品を完成品に更新しました。'
     assert_text '大きいマグカップ'
     assert_text '白土 500g'
     assert_text '黒土 100g'

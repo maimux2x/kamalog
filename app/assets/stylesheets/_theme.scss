@@ -51,11 +51,11 @@ body {
 
 // 写真枠の中の画像は、縦横比を保ったまま枠いっぱいに切り抜く。
 // image_tag が <picture> や <a> で包まれていても効くよう、子ではなく子孫で指定する。
-:is(.kml-tile__photo, .kml-piece-row__thumb, .kml-log__photo, .kml-hero, .kml-carousel__photo, .kml-sortable__thumb) img {
+:is(.kml-tile__photo, .kml-piece-row__thumb, .kml-log__photo, .kml-hero, .kml-carousel__photo, .kml-sortable__thumb, .kml-pick) img {
   display: block; width: 100%; height: 100%; object-fit: cover;
 }
 // 枠のクラスを <img> に直接付けた場合（image_tag(..., class: "kml-piece-row__thumb")）も伸ばさない
-img:is(.kml-tile__photo, .kml-piece-row__thumb, .kml-log__photo, .kml-hero, .kml-carousel__photo, .kml-sortable__thumb) {
+img:is(.kml-tile__photo, .kml-piece-row__thumb, .kml-log__photo, .kml-hero, .kml-carousel__photo, .kml-sortable__thumb, .kml-pick) {
   object-fit: cover;
 }
 
@@ -879,6 +879,22 @@ $kml-notice-border:  #DDD5CA !default;
   > img { display: block; width: 100%; height: 100%; object-fit: cover; } }
 .kml-carousel__caption { padding-top: .4375rem; font-size: .75rem; color: $kml-ink-muted; }
 
+// 完成品の「代表画像とコメントを編集」（6f / 10g）
+// たまにしか使わない操作なので、主ボタンではなく白地に罫線の控えめなボタンにする
+.kml-detail__cover-edit { padding: .875rem 1.125rem 0; }
+@include media-breakpoint-up(lg) {
+  // PC の2カラムでは画像の列の中に置くので、外側の余白は要らない
+  .kml-detail__media .kml-detail__cover-edit { padding: 0; }
+}
+.kml-btn-quiet {
+  padding: .6875rem 1rem;
+  border: 1px solid $kml-border; border-radius: .75rem;
+  background: #FFF; color: $kml-ink-2;
+  font-size: .875rem; font-weight: 400;
+  &:hover,
+  &:focus-visible { background: $kml-sand; border-color: $kml-border; color: $kml-ink; }
+}
+
 .kml-dots { display: flex; justify-content: center; gap: .375rem; }
 .kml-dots__dot { width: 7px; height: 7px; border-radius: $border-radius-pill; background: #DCCDB8;
   &.is-active { background: var(--kml-clay); } }
@@ -972,6 +988,12 @@ $kml-notice-border:  #DDD5CA !default;
 .kml-form__foot { display: flex; padding: 0 1.125rem 1.625rem; }
 .kml-form__foot .btn { flex: 1; }
 .kml-form__foot-cancel { display: none; }
+
+// 代表画像の選択（6d）：スマホは主ボタンの下に「画像を選ばずに完成にする」を縦に積む
+.kml-form__foot--split {
+  flex-direction: column-reverse; gap: .75rem;
+  .btn { flex: none; }
+}
 
 // PC：登録・編集フォームをページ内のカードとして出す（13b）
 // ------------------------------------------------------------
@@ -1123,6 +1145,15 @@ $kml-notice-border:  #DDD5CA !default;
       }
     }
 
+    // 代表画像の選択（10k）：左端に「画像を選ばずに完成にする」、右にキャンセルと主ボタン
+    .kml-form__foot--split {
+      flex-direction: row; align-items: center;
+      .kml-form__foot-skip { margin-right: auto; padding-inline: 0; }
+    }
+
+    // 候補の画像：カードの幅で4列だと大きすぎるので5列に
+    .kml-pick-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .625rem; }
+
     // キャンセルは白地に罫線。緑の outline-secondary だと登録と同じ重さに見える
     .kml-form__foot-cancel {
       display: inline-flex;
@@ -1265,6 +1296,7 @@ $kml-notice-border:  #DDD5CA !default;
 .kml-pick {
   display: block; aspect-ratio: 1; border-radius: .6875rem;
   border: 1px solid var(--kml-border-soft); cursor: pointer;
+  overflow: hidden;   // 中の img を正方形・角丸で切り抜く
 }
 .kml-pick-input:checked + .kml-pick { border: 2px solid var(--kml-clay); }
 .kml-pick-input:focus-visible + .kml-pick { outline: 2px solid var(--kml-clay); outline-offset: 2px; }

@@ -122,15 +122,8 @@
         </div>
 
         <div class="form-check form-switch m-0">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-            id="log_finish"
-            name="log[finish]"
-          >
-
-          <label class="visually-hidden" for="log_finish">完成品にする</label>
+          <%= checkbox_tag :complete, class: 'form-check-input', role: 'switch' %>
+          <%= label_tag :complete, '完成品にする', class: 'visually-hidden' %>
         </div>
       </div>
     </div>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_06_083934) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_18_073355) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -59,6 +59,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_083934) do
     t.index ["studio_id", "name"], name: "index_clays_on_studio_id_and_name", unique: true
     t.index ["studio_id", "position"], name: "index_clays_on_studio_id_and_position", unique: true
     t.index ["studio_id"], name: "index_clays_on_studio_id"
+  end
+
+  create_table "cover_photos", force: :cascade do |t|
+    t.integer "piece_id", null: false
+    t.integer "photo_id", null: false
+    t.integer "position", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["photo_id"], name: "index_cover_photos_on_photo_id"
+    t.index ["piece_id", "position"], name: "index_cover_photos_on_piece_id_and_position", unique: true
+    t.index ["piece_id"], name: "index_cover_photos_on_piece_id"
   end
 
   create_table "glaze_usages", force: :cascade do |t|
@@ -166,6 +177,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_083934) do
   add_foreign_key "clay_usages", "clays"
   add_foreign_key "clay_usages", "pieces"
   add_foreign_key "clays", "studios"
+  add_foreign_key "cover_photos", "photos"
+  add_foreign_key "cover_photos", "pieces"
   add_foreign_key "glaze_usages", "glazes"
   add_foreign_key "glaze_usages", "pieces"
   add_foreign_key "glazes", "studios"
