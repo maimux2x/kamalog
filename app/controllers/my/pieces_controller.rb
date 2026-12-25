@@ -24,7 +24,7 @@ class My::PiecesController < ApplicationController
     end
 
     photos.each.with_index 1 do |photo, i|
-      @piece.cover_photos.new(photo:, position: i)
+      @piece.cover_photos.new photo:, position: i
     end
   end
 

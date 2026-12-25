@@ -19,10 +19,10 @@ class My::CompleteJsTest < ApplicationSystemTestCase
   test '作業記録から作品を完成品に更新する' do
     visit new_studio_my_piece_log_path(@studio, @piece)
 
-    fill_in '作業日',     with: Date.new(2026, 11, 10)
-    check '本焼き',       allow_label_click: true
-    fill_in '作業内容',   with: '作品が完成した。'
-    check '完成品にする', allow_label_click: true
+    fill_in '作業日',       with:              Date.new(2026, 11, 10)
+    check   '本焼き',       allow_label_click: true
+    fill_in '作業内容',     with:              '作品が完成した。'
+    check   '完成品にする', allow_label_click: true
 
     click_on '登録する'
 
@@ -30,7 +30,7 @@ class My::CompleteJsTest < ApplicationSystemTestCase
     assert_text '代表画像を選ぶ'
 
     check 'dish_cup.png を選ぶ', allow_label_click: true
-    check 'dish.png を選ぶ', allow_label_click: true
+    check 'dish.png を選ぶ',     allow_label_click: true
 
     assert_text '選択中 2枚'
     assert_text 'カップの説明'
@@ -50,15 +50,15 @@ class My::CompleteJsTest < ApplicationSystemTestCase
   test '代表画像選択画面で画像を並び替える' do
     visit new_studio_my_piece_log_path(@studio, @piece)
 
-    fill_in '作業日',     with: Date.new(2026, 11, 10)
-    check '本焼き',       allow_label_click: true
-    fill_in '作業内容',   with: '作品が完成した。'
-    check '完成品にする', allow_label_click: true
+    fill_in '作業日',       with:              Date.new(2026, 11, 10)
+    check   '本焼き',       allow_label_click: true
+    fill_in '作業内容',     with:              '作品が完成した。'
+    check   '完成品にする', allow_label_click: true
 
     click_on '登録する'
 
-    check 'dish_cup.png を選ぶ', allow_label_click: true
-    check 'dish.png を選ぶ', allow_label_click: true
+    check 'dish_cup.png を選ぶ',  allow_label_click: true
+    check 'dish.png を選ぶ',      allow_label_click: true
     check 'imariyaki.png を選ぶ', allow_label_click: true
 
     assert_text '選択中 3枚'
