@@ -58,7 +58,9 @@
       <fieldset>
         <%= turbo_frame_tag 'selected_images' do %>
           <% if @piece.cover_photos.present? %>
-            <legend class="form-label">選択中 <%= @piece.cover_photos.size %>枚</legend>
+            <legend class="form-label">
+              選択中 <%= @piece.cover_photos.size %>枚
+            </legend>
 
             <p class="form-text mt-0">ドラッグで並べ替え。1枚目が一覧のサムネイルになります。</p>
 
