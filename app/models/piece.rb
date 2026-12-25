@@ -52,10 +52,10 @@ class Piece < ApplicationRecord
   end
 
   def latest_log_photo
-    photos.order('logs.date': :desc, position: :asc).first
+    photos.max_by { [it.log.date, -it.position] }
   end
 
   def first_cover_photo
-    cover_photos.order(:position).first
+    cover_photos.min_by(&:position)
   end
 end
