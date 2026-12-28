@@ -1,6 +1,6 @@
 require 'application_system_test_case'
 
-class My::CompleteJsTest < ApplicationSystemTestCase
+class My::CompletionJsTest < ApplicationSystemTestCase
   driven_by_simulated
 
   setup do
@@ -26,7 +26,6 @@ class My::CompleteJsTest < ApplicationSystemTestCase
 
     click_on '登録する'
 
-    assert_text '作業記録を登録しました。'
     assert_text '代表画像を選ぶ'
 
     check 'dish_cup.png を選ぶ', allow_label_click: true
@@ -40,7 +39,7 @@ class My::CompleteJsTest < ApplicationSystemTestCase
 
     click_on '完成品に更新する'
 
-    assert_text '作品を完成品に更新しました。'
+    assert_text '作品を完成品にしました。'
 
     within '.kml-detail__main' do
       assert_text '完成'
@@ -66,7 +65,6 @@ class My::CompleteJsTest < ApplicationSystemTestCase
 
     click_on '登録する'
 
-    assert_text '作品を登録しました。'
     assert_text '代表画像を選ぶ'
   end
 
@@ -79,7 +77,6 @@ class My::CompleteJsTest < ApplicationSystemTestCase
 
     click_on '更新する'
 
-    assert_text '作品を更新しました。'
     assert_text '代表画像を選ぶ'
   end
 

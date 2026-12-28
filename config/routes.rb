@@ -33,9 +33,8 @@ Rails.application.routes.draw do
 
     namespace :my do
       resources :pieces, only: %i[index show new create edit update destroy] do
-        member do
-          get :complete
-        end
+        resource :completion, only: %i[new create]
+
         resources :logs, only: %i[new create edit update destroy]
       end
     end

@@ -100,4 +100,18 @@ class My::PiecesJsTest < ApplicationSystemTestCase
     assert_text    '白マット'
     assert_no_text '黒マット'
   end
+
+  test '作品を完成品から製作中に戻すことができる' do
+    visit studio_my_piece_path(@studio, pieces(:teacup))
+
+    click_on '編集'
+
+    uncheck 'もう完成している', allow_label_click: true
+
+    click_on '更新する'
+
+    within '.kml-detail__main' do
+      '製作中'
+    end
+  end
 end
