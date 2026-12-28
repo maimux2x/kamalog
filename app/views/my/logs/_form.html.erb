@@ -115,17 +115,21 @@
         </label>
       </fieldset>
 
-      <div class="kml-switch-row">
-        <div class="kml-switch-row__body">
-          <span class="kml-switch-row__label">完成品にする</span>
-          <span class="kml-switch-row__note">次の画面で代表画像を選びます</span>
-        </div>
+      <% unless form.object.persisted? %>
+        <div class="kml-switch-row">
+          <div class="kml-switch-row__body">
+            <span class="kml-switch-row__label">完成品にする</span>
+            <span class="kml-switch-row__note">次の画面で代表画像を選びます</span>
+          </div>
 
-        <div class="form-check form-switch m-0">
-          <%= checkbox_tag :complete, class: 'form-check-input', role: 'switch' %>
-          <%= label_tag :complete, '完成品にする', class: 'visually-hidden' %>
+          <div class="form-check form-switch m-0">
+            <%= form.fields_for :piece, log.piece do |piece| %>
+              <%= piece.checkbox :complete, class: 'form-check-input', role: 'switch' %>
+              <%= piece.label :complete, '完成品にする', class: 'visually-hidden' %>
+            <% end %>
+          </div>
         </div>
-      </div>
+      <% end %>
     </div>
 
     <!-- スマホ：登録ボタンだけ幅いっぱい。PC：右下にキャンセルと並べる -->

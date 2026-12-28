@@ -10,8 +10,8 @@ class My::LogsController < ApplicationController
     @log.assign_attributes log_params
 
     if @log.save
-      if params[:complete]
-        redirect_to complete_studio_my_piece_path(current_studio, @log.piece), status: :see_other, notice: '作業記録を登録しました。'
+      if @log.piece.complete?
+        redirect_to new_studio_my_piece_completion_path(current_studio, @log.piece), status: :see_other
       else
         redirect_to studio_my_piece_path(current_studio, @log.piece), status: :see_other, notice: '作業記録を登録しました。'
       end
@@ -28,11 +28,7 @@ class My::LogsController < ApplicationController
     @log = find_piece.logs.find(params[:id])
 
     if @log.update(log_params)
-      if params[:complete]
-        redirect_to complete_studio_my_piece_path(current_studio, @log.piece), status: :see_other, notice: '作業記録を更新しました。'
-      else
-        redirect_to studio_my_piece_path(current_studio, @log.piece), status: :see_other, notice: '作業記録を更新しました。'
-      end
+      redirect_to studio_my_piece_path(current_studio, @log.piece), status: :see_other, notice: '作業記録を更新しました。'
     else
       render :edit, status: :unprocessable_content
     end
@@ -55,6 +51,8 @@ class My::LogsController < ApplicationController
 
       piece_attributes: [
         :id,
+        :complete,
+
         glaze_usages_attributes: [[
           :glaze_id,
           :id,

@@ -1,6 +1,7 @@
 <%= form_with(
   model: @piece,
-  url:   studio_my_piece_path(current_studio, @piece),
+  url:   studio_my_piece_completion_path(current_studio, @piece),
+  method: :post,
   class: 'kml-form kml-form--card',
 
   data: {
@@ -88,8 +89,6 @@
         <%= form.text_area :description, class: 'form-control' %>
       </div>
     </div>
-
-    <%= form.hidden_field :complete, value: 'complete' %>
 
     <!-- スマホ：完成品に更新する（幅いっぱい）の下に「画像を選ばずに完成にする」。 -->
     <footer class="kml-form__foot kml-form__foot--split">
