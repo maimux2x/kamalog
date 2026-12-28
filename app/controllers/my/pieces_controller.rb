@@ -42,7 +42,11 @@ class My::PiecesController < ApplicationController
     @piece = current_membership.pieces.new(piece_params)
 
     if @piece.save
-      redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '製作中の作品を登録しました。'
+      if params[:complete]
+        redirect_to complete_studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '作品を登録しました。'
+      else
+        redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '製作中の作品を登録しました。'
+      end
     else
       render :new, status: :unprocessable_content
     end
@@ -60,6 +64,8 @@ class My::PiecesController < ApplicationController
     if @piece.update(piece_params)
       if @piece.complete?
         redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '作品を完成品に更新しました。'
+      elsif params[:complete]
+        redirect_to complete_studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '作品を更新しました。'
       else
         redirect_to studio_my_piece_path(current_studio, @piece), status: :see_other, notice: '製作中の作品を更新しました。'
       end

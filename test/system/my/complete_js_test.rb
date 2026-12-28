@@ -47,6 +47,42 @@ class My::CompleteJsTest < ApplicationSystemTestCase
     end
   end
 
+  test '作品登録画面から代表画像選択画面に遷移できる' do
+    visit studio_my_pieces_path(@studio)
+
+    click_on '作品を登録'
+
+    fill_in '作品名',     with:              'お茶碗'
+    select  '電動ろくろ', from:              '成形方法'
+    select  '白土',       from:              '土'
+    fill_in '使用量',     with:              '0.5'
+    choose  'kg',         allow_label_click: true
+
+    click_on '釉薬を追加'
+
+    select '白マット', from: '釉薬'
+
+    check 'もう完成している', allow_label_click: true
+
+    click_on '登録する'
+
+    assert_text '作品を登録しました。'
+    assert_text '代表画像を選ぶ'
+  end
+
+  test '作品編集画面から代表画像選択画面に遷移できる' do
+    visit studio_my_piece_path(@studio, @piece)
+
+    click_on '編集'
+
+    check 'もう完成している', allow_label_click: true
+
+    click_on '更新する'
+
+    assert_text '作品を更新しました。'
+    assert_text '代表画像を選ぶ'
+  end
+
   test '代表画像選択画面で画像を並び替える' do
     visit new_studio_my_piece_log_path(@studio, @piece)
 
